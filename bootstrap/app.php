@@ -4,16 +4,20 @@ use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
 use App\Http\Middleware\IsUserLoggedIn;
-
+use App\Http\Middleware\CheckUserRole;
 
 return Application::configure(basePath: dirname(__DIR__))
     ->withRouting(
         web: __DIR__.'/../routes/web.php',
         commands: __DIR__.'/../routes/console.php',
+        channels: __DIR__.'/../routes/channels.php',
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware) {
-        // $middleware->append(IsUserLoggedIn::class);
+         $middleware->alias([
+        'isUserLoggedIn' => IsUserLoggedIn::class,
+        'check_user_role'=> CheckUserRole::class
+    ]);
 
     })
     ->withExceptions(function (Exceptions $exceptions) {

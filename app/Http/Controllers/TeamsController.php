@@ -72,9 +72,9 @@ class TeamsController extends Controller
                 return $html;
             })
             ->addColumn('action', function ($row) use ($UserId) {
-                return '<a href="#" class="viewTeam" data-id="' . $row->id . '"><i class="fa-regular fa-eye"></i></a>
+                return '<div class="actions"><a href="#" class="viewTeam" data-id="' . $row->id . '"><i class="fa-regular fa-eye"></i></a>
                 <a href="' . route('getteamdataforedit', ['id' => $row->id]) . '" class="editTeam" data-id="' . $row->id . '"><i class="fa-solid fa-pen-to-square text-warning"></i></a>
-                <a href="' . route('deleteteam', ['id' => $row->id]) . '"  data-id="' . $row->id . '" class="deleteTeam" data-id="' . $row->id . '"><i class="fa-solid fa-trash text-danger"></i></a>
+                <a href="' . route('deleteteam', ['id' => $row->id]) . '"  data-id="' . $row->id . '" class="deleteTeam" data-id="' . $row->id . '"><i class="fa-solid fa-trash text-danger"></i></a></div>
                 ';
             })
             ->rawColumns(['members','lead','action']) // Allow HTML in columns

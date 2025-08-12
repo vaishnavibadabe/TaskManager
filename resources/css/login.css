@@ -1,93 +1,130 @@
 @import "bootstrap/dist/css/bootstrap.min.css";
 
 body {
-  font-family: Arial, sans-serif;
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
+    font-family: Arial, sans-serif;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
 }
 
 .logincard {
-  border-radius: 15px;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
-  padding: 20px;
+    border-radius: 15px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    padding: 20px;
 }
 
-.logincard-header {
-  background-color: #4dbfba;
-  color: white;
-  border-top-left-radius: 15px;
-  border-top-right-radius: 15px;
-}
+
 
 .btn-primary {
-  background-color: #007bff;
-  border-color: #007bff;
-  transition: background-color 0.3s ease;
-  width: 100%;
+    background-color: #007bff;
+    border-color: #007bff;
+    transition: background-color 0.3s ease;
+    width: 100%;
 }
 
 .btn-primary:hover {
-  background-color: #0056b3;
-  border-color: #0056b3;
+    background-color: #0056b3;
+    border-color: #0056b3;
 }
 
 .form-control:focus {
-  border-color: #007bff;
-  box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+    border-color: #007bff;
+    box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
 }
 
 .footer-text {
-  color: #6c757d;
+    color: #6c757d;
 }
 
 .social-icons {
-  margin: 10px 0;
+    margin: 10px 0;
 }
 
 .social-icons a {
-  margin: 0 5px;
-  font-size: 20px;
-  color: #007bff;
+    margin: 0 5px;
+    font-size: 20px;
+    color: #007bff;
 }
 
 .form-group label {
-  display: block;
-  text-align: left;
-  font-weight: bold;
-  font-size: 12px;
+    display: block;
+    text-align: left;
+    font-weight: bold;
+    font-size: 12px;
 }
 
 .form-group .required {
-  color: red;
-  margin-left: 5px;
+    color: red;
+    margin-left: 5px;
 }
 
 .forgot-password {
-  text-align: right;
-  margin-bottom: 20px;
-  font-size: 15px;
-  text-decoration: none;
+    text-align: right;
+    margin-bottom: 20px;
+    font-size: 15px;
+    text-decoration: none;
 }
 
 button[type="submit"] {
-  width: 100%;
+    width: 100%;
 }
 
 input[type="email"],
 input[type="password"],
 input[type="text"] {
-  width: 100%;
+    width: 100%;
 }
 
 .captcha-field input {
-  flex-grow: 1;
-  margin-left: 10px;
+    flex-grow: 1;
+    margin-left: 10px;
 }
 
 .captcha-refresh {
-  font-size: 20px;
-  color: #007bff;
-  cursor: pointer;
-  margin-left: 10px;
+    font-size: 20px;
+    color: #002147;
+    cursor: pointer;
+    margin-left: 10px;
 }
+
+.logincard-header {
+    background-color: #002147 !important;
+    color: white;
+    border-top-left-radius: 15px;
+    border-top-right-radius: 15px;
+}
+
+.login-btn {
+    background-color: #002147 !important;
+
+}
+
+@media only screen and (max-width:800px) {
+
+    /* For tablets: */
+    .w-75 {
+        width: 100% !important;
+    }
+
+    .p-5 {
+        padding: 0 !important;
+    }
+
+    .capt {
+        width: 50% !important;
+    }
+
+    .img-fluid {
+        display: none;
+    }
+
+    .logincard {
+        position: absolute;
+        top: 25%;
+        left: 0;
+        margin: 12px;
+        max-width: fit-content;
+    }
+}
+
+/* */

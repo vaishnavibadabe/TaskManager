@@ -3,30 +3,29 @@
 @section('content')
     
     <div class="container mt-4">
-        <h3>Team Management Overview</h3>
-        <p class="mb-4 text-danger"><strong>Get insights into the status and progress of all teams</strong></p>
-        <form method="GET" action="#" class="row g-3" id="filter-form">
-            <p class="fw-bold">Use the filters to find teams easily</p>
-    
-            <div class="col-sm-2">
-                <input type="text" name="team_name" class="form-control" placeholder="Team Name" value="{{ request('team_name') }}">
+        <h3 class="d-flex align-items-center text-danger">
+            <img src="{{ asset('images/developers.png') }}" alt="User Icon" width="40" height="40" class="me-2">
+            Teams Overview
+        </h3>
+        <p class="text-muted mb-2">🔍Get insights into the status and progress of all teams</p>
+        {{-- <div class="filters-bar border border-info p-3 rounded"> --}}
+            {{-- <div class="d-flex justify-content-between align-items-center">
+                <p class="fw-semibold text-muted mb-2">
+                  📌Use the filters to find teams easily
+                </p>
+                <i class="fa-solid fa-rotate reset-icon" id="resetFilters" title="Reset Filters"></i>
+            </div> --}}
+            {{-- <form method="" action="#" class="row g-3" id="Teamfilter-form">
+            <div class="col-md-3">
+                <small><label for="team" class="form-label text-muted">Team Name</label></small>
+                <input type="text" name="team" id="team" class="form-control" placeholder="" value="{{ request('name') }}">
             </div>
-            
-           
-            <div class="col-sm-2">
-                <select name="category" class="form-control">
-                    <option value="">Select Category</option>
-                    <option value="development" {{ request('category') == 'development' ? 'selected' : '' }}>Development</option>
-                    <option value="design" {{ request('category') == 'design' ? 'selected' : '' }}>Design</option>
-                    <option value="testing" {{ request('category') == 'testing' ? 'selected' : '' }}>Testing</option>
-                </select>
+            <div class="col-md-3">
+                <small><label for="username" class="form-label text-muted">Status</label></small>
+                <input type="text" name="status" id="status" class="form-control" placeholder="" value="{{ request('status') }}">
             </div>
-            
-            <div class="col-sm-2">
-                <button type="submit" class="btn btn-primary">Filter</button>
-                <a href="#" class="btn btn-secondary">Reset</a>
-            </div>
-        </form>
+            </form> --}}
+    {{-- </div> --}}
     </div>
 
     <div class="container mt-5">
@@ -38,7 +37,7 @@
 
         <div class="d-flex justify-content-end mb-2">
             <a href="{{ route('addteam') }}">
-                <button class="btn btn-sm btn-success">
+                <button class="btn  create-btn">
                     <i class="fas fa-plus"></i> Create New Team
                 </button>
             </a>

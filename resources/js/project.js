@@ -1,12 +1,27 @@
 const csrfToken = $('meta[name="csrf-token"]').attr('content');
-
+var status = window.location.pathname.split('/').pop();
+if (status === 'project') {
+    status = null;
+}
  //view of projects datatable....
  $('#project-table').DataTable({
+    // processing: true,
+    // serverSide: true,
+    // ajax: { 
+    //     url: typeof projectRoute !== 'undefined' ? projectRoute + (status ? '/' + status : '') : '',
+
+    //     url: '/projects' },
+    // headers: {
+    //     'X-CSRF-TOKEN': csrfToken
+    // },
     processing: true,
     serverSide: true,
-    ajax: { url: '/projects' },
-    headers: {
-        'X-CSRF-TOKEN': csrfToken
+    ajax: {
+        url: typeof projectRoute !== 'undefined' ? projectRoute + (status ? '/' + status : '') : '',
+        headers: {
+            'X-CSRF-TOKEN': csrfToken
+        },
+        data: function (d) {}
     },
     columns: [
         { data: 'id', name: 'id' },
@@ -35,7 +50,7 @@ const csrfToken = $('meta[name="csrf-token"]').attr('content');
                     priorityClass = 'bg-secondary text-white';
                 }
         
-                return `<span class="d-inline-flex align-items-center gap-1 px-2 py-1 rounded-pill ${priorityClass}" style="min-width: 100px; font-size: 0.8rem;">
+                return `<span class="d-inline-flex align-items-center badge gap-1 px-2 py-1 rounded-pill ${priorityClass}" style="min-width: 100px; font-size: 0.8rem;">
                             ${icon}${data}
                         </span>`;
             }
@@ -65,7 +80,7 @@ const csrfToken = $('meta[name="csrf-token"]').attr('content');
                     badgeClass = 'bg-danger text-white';
                 }
         
-                return `<span class="d-inline-flex align-items-center gap-1 px-2 py-1 rounded-pill ${badgeClass}" style="min-width: 100px; font-size: 0.8rem;">
+                return `<span class="d-inline-flex align-items-center badge gap-1 px-2 py-1 rounded-pill ${badgeClass}" style="min-width: 100px; font-size: 0.8rem;">
                             ${icon}${data}
                         </span>`;
             }
@@ -210,4 +225,69 @@ $(document).on('click', '.viewproject', function (e) {
             Swal.fire('error', "Error fetching task details.");
         }
     });
+});
+
+$("#Projectfilter-form input, #Projectfilter-form select").on("keyup change", function () {
+    let rowCount = 0;
+    let name = $("#projectname").val().toLowerCase();
+    let manager = $("#Manager").val().toLowerCase();
+    let priority = $("#priority").val().toLowerCase();
+    let status = $("#status").val().toLowerCase();
+    let startdate = $("#start_date").val();
+    let enddate = $("#end_date").val();
+
+    $("#project-table tbody tr").each(function () {
+        let row = $(this);
+        let rowName = row.find("td:eq(1)").text().toLowerCase();
+        let rowManager = row.find("td:eq(2)").text().toLowerCase();
+        let rowPriority = row.find("td:eq(6)").text().toLowerCase();
+        let rowStatus = row.find("td:eq(7)").text().toLowerCase();
+        let rowStartDate = row.find("td:eq(4)").text();
+        let rowEndDate = row.find("td:eq(5)").text();
+
+        let nameMatch = rowName.includes(name);
+        let managerMatch = (manager === "" || manager === "all") || rowManager.includes(manager);
+        let priorityMatch = (priority === "" || priority === "all") || rowPriority.includes(priority);
+        let statusMatch = (status === "" || status === "all") || rowStatus.includes(status);
+
+        let dateMatch = true;
+        if (startdate !== '' || enddate !== '') {
+            let projectStart = rowStartDate ? new Date(rowStartDate) : null;
+            let projectEnd = rowEndDate ? new Date(rowEndDate) : null;
+            let filterStart = startdate ? new Date(startdate) : null;
+            let filterEnd = enddate ? new Date(enddate) : null;
+
+            dateMatch = true;
+            if (filterStart && projectEnd && projectEnd < filterStart) {
+                dateMatch = false;
+            }
+            if (filterEnd && projectStart && projectStart > filterEnd) {
+                dateMatch = false;
+            }
+        }
+
+        if (nameMatch && managerMatch && priorityMatch && statusMatch && dateMatch) {
+            row.show();
+            rowCount++;
+        } else {
+            row.hide();
+        }
+    });
+
+    if (rowCount === 0) {
+        $("#no-records").removeClass("d-none");
+    } else {
+        $("#no-records").addClass("d-none");
+    }
+});
+
+
+$("#prjresetFilters").click(function () {
+    $("#Projectfilter-form input").val("");
+    $("#Projectfilter-form select").val("");
+
+    $("#project-table tbody tr").show();
+    $("#no-records").addClass("d-none");    // Hide
+
+
 });

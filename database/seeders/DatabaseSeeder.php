@@ -18,6 +18,11 @@ class DatabaseSeeder extends Seeder
             TaskNoteSeeder::class,
             TaskCommentSeeder::class,
             ProjectSeeder::class,
+            DepartmentSeeder::class,
+            RoleSeeder::class,
+            DesignationSeeder::class,
+            PositionSeeder::class,
+
         ]);
     }
 }

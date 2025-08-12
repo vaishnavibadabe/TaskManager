@@ -64,8 +64,8 @@
                         <td>11:30 AM</td>
                         <td>2 hours 30 minutes</td>
                         <td>
-                            <button class="btn btn-sm btn-primary">Edit</button>
-                            <button class="btn btn-sm btn-danger">Delete</button>
+                            <button class="btn  btn-primary">Edit</button>
+                            <button class="btn  btn-danger">Delete</button>
                         </td>
                     </tr>
                     <tr>
@@ -75,8 +75,8 @@
                         <td>03:00 PM</td>
                         <td>5 hours</td>
                         <td>
-                            <button class="btn btn-sm btn-primary">Edit</button>
-                            <button class="btn btn-sm btn-danger">Delete</button>
+                            <button class="btn  btn-primary">Edit</button>
+                            <button class="btn  btn-danger">Delete</button>
                         </td>
                     </tr>
                 </tbody>

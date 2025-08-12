@@ -77,14 +77,14 @@
                                 <td>Mike Johnson</td>
                                 <td>Email</td>
                                 <td>2024-12-26 2:00 PM</td>
-                                <td><button class="btn btn-warning btn-sm" onclick="rescheduleNotification(1)">Reschedule</button></td>
+                                <td><button class="btn btn-warning " onclick="rescheduleNotification(1)">Reschedule</button></td>
                             </tr>
                             <tr>
                                 <td>2</td>
                                 <td>Emily Brown</td>
                                 <td>Push</td>
                                 <td>2024-12-26 3:00 PM</td>
-                                <td><button class="btn btn-warning btn-sm" onclick="rescheduleNotification(2)">Reschedule</button></td>
+                                <td><button class="btn btn-warning " onclick="rescheduleNotification(2)">Reschedule</button></td>
                             </tr>
                         </tbody>
                     </table>
@@ -99,11 +99,11 @@
                         <div class="row mb-4">
                             <div class="col-md-4">
                                 <label for="recipient" class="form-label fw-bold">Recipient</label>
-                                <input type="text" class="form-control shadow-sm" id="recipient" name="recipient" required placeholder="Recipient's Name" style="border: 2px solid #bbb;">
+                                <input type="text" class="form-control shadow-sm" id="recipient" name="recipient" required placeholder="Recipient's Name" >
                             </div>
                             <div class="col-md-4">
                                 <label for="notification-type" class="form-label fw-bold">Notification Type</label>
-                                <select class="form-control shadow-sm" id="notification-type" name="notification_type" required style="border: 2px solid #bbb;">
+                                <select class="form-control shadow-sm" id="notification-type" name="notification_type" required >
                                     <option value="email">Email</option>
                                     <option value="sms">SMS</option>
                                     <option value="push">Push</option>
@@ -111,7 +111,7 @@
                             </div>
                             <div class="col-md-4">
                                 <label for="scheduled-time" class="form-label fw-bold">Scheduled Time</label>
-                                <input type="datetime-local" class="form-control shadow-sm" id="scheduled-time" name="scheduled_time" required style="border: 2px solid #bbb;">
+                                <input type="datetime-local" class="form-control shadow-sm" id="scheduled-time" name="scheduled_time" required >
                             </div>
                         </div>
                         
@@ -119,7 +119,7 @@
                         <div class="row mb-4">
                             <div class="col-md-12">
                                 <label for="message-content" class="form-label fw-bold">Message Content</label>
-                                <textarea class="form-control shadow-sm" id="message-content" name="message_content" required rows="4" placeholder="Enter message content" style="border: 2px solid #bbb;"></textarea>
+                                <textarea class="form-control shadow-sm" id="message-content" name="message_content" required rows="4" placeholder="Enter message content" ></textarea>
                             </div>
                         </div>
 

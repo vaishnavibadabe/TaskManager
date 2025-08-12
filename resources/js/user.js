@@ -15,19 +15,73 @@ $(document).on('click', '.viewUser', function (e) {
         url: `/user/${userId}`,
         type: 'GET',
         success: function (response) {
+
             $('#viewUserModal .modal-body').html(`
-                <div class="container">
-                    <div class="row mb-2"><div class="col-4"><strong>Name:</strong></div><div class="col-8">${response.name}</div></div>
-                    <div class="row mb-2"><div class="col-4"><strong>Email:</strong></div><div class="col-8">${response.email}</div></div>
-                    <div class="row mb-2"><div class="col-4"><strong>Phone:</strong></div><div class="col-8">${response.phone_number}</div></div>
-                    <div class="row mb-2"><div class="col-4"><strong>Designation:</strong></div><div class="col-8">${response.designation}</div></div>
-                    <div class="row mb-2"><div class="col-4"><strong>Department:</strong></div><div class="col-8">${response.department}</div></div>
-                    <div class="row mb-2"><div class="col-4"><strong>Position:</strong></div><div class="col-8">${response.position}</div></div>
-                    <div class="row mb-2"><div class="col-4"><strong>Status:</strong></div><div class="col-8">${response.status}</div></div>
-                    <div class="row mb-2"><div class="col-4"><strong>Joining Date:</strong></div><div class="col-8">${response.joining_date}</div></div>
-                    <div class="row mb-2"><div class="col-4"><strong>Address:</strong></div><div class="col-8">${response.address}</div></div>
+            <div class="--container py-2">
+                <div class="card shadow border-0 rounded-4">
+                    <div class="card-body">
+                        <div class="text-center mb-4">
+                            <img src="/storage/uploads/employees/${response.photo}" 
+                                alt="${response.name}" 
+                                class="rounded-circle shadow" 
+                                style="width: 120px; height: 120px; object-fit: cover; border: 4px solid #fff;">
+                            <h4 class="mt-3 fw-bold" style="color:#002147">${response.name}</h4>
+                            <div class="text-muted">${response.role?.name ?? '-'}</div>
+                        </div>
+
+                        <hr class="my-4">
+
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label class="text-muted fw-semibold">Email</label>
+                                <div>${response.email}</div>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label class="text-muted fw-semibold">Phone</label>
+                                <div>${response.phone_number}</div>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label class="text-muted fw-semibold">Designation</label>
+                                <div>${response.designation?.name ?? '-'}</div>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label class="text-muted fw-semibold">Department</label>
+                                <div>${response.department?.name ?? '-'}</div>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label class="text-muted fw-semibold">Position</label>
+                                <div>${response.position?.name ?? '-'}</div>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label class="text-muted fw-semibold">Status</label>
+                                <div>
+                                    <span class="badge ${response.status === 'active' ? 'bg-success' : 'bg-secondary'}">
+                                        ${response.status}
+                                    </span>
+                                </div>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label class="text-muted fw-semibold">Joining Date</label>
+                                <div>${response.joining_date}</div>
+                            </div>
+
+                            <div class="col-md-12">
+                                <label class="text-muted fw-semibold">Address</label>
+                                <div>${response.address}</div>
+                            </div>
+                        </div>
+                    </div>
                 </div>
-            `);
+            </div>
+        `);
+
+
         },
         error: function () {
             Swal.fire('Error', "Error fetching user details.", 'error');
@@ -46,7 +100,7 @@ $(document).on('click', '.updatepassword', function (e) {
 // Update password
 $(document).on('submit', '#updatePasswordForm', function (e) {
     e.preventDefault();
-    
+
     let userId = $(this).attr('data-id');
     let password = $('#newPassword').val();
     let confirmPassword = $('#confirmPassword').val();
@@ -84,27 +138,28 @@ $('#users-table').DataTable({
     columns: [
         { data: 'id', name: 'id' },
         { data: 'name', name: 'name' },
+        { data: 'role', name: 'role' },
         { data: 'email', name: 'email' },
         { data: 'designation', name: 'designation' },
         { data: 'department', name: 'department' },
         { data: 'photo', name: 'photo', orderable: false, searchable: false },
-        { 
-            data: 'status', 
+        {
+            data: 'status',
             name: 'status',
-            render: function(data) {
-                let status = data.trim().toLowerCase(); 
+            render: function (data) {
+                let status = data.trim().toLowerCase();
                 let icon = '';
                 let badgeClass = '';
-        
+
                 if (status === 'active') {
-                    icon = '<i class="fa-solid fa-circle-check me-1"></i>'; // ✅ green check circle
+                    icon = '<i class="fa-solid fa-circle-check me-1" style="font-size:0.8rem"></i>';
                     badgeClass = 'bg-success text-white';
-                 } else {
-                    icon = '<i class="fa-solid fa-circle-xmark me-1"></i>'; // ❌ red cross circle
+                } else {
+                    icon = '<i class="fa-solid fa-circle-xmark me-1"></i>';
                     badgeClass = 'bg-secondary text-white';
                 }
-        
-                return `<span class="d-inline-flex align-items-center gap-1 px-2 py-1 rounded-pill ${badgeClass}" style="min-width: 100px; font-size: 0.8rem;">
+
+                return `<span class="d-inline-flex align-items-center gap-1 badge px-3 rounded-pill ${badgeClass}" style=font-size: 0.8rem;">
                             ${icon}${data}
                         </span>`;
             }
@@ -123,7 +178,7 @@ $(document).on('click', '.deleteuser', function (e) {
         text: "You won't be able to revert this!",
         icon: "warning",
         showCancelButton: true,
-        confirmButtonColor: "#3085d6",
+        confirmButtonColor: "#002147d4",
         cancelButtonColor: "#d33",
         confirmButtonText: "Yes, delete it!"
     }).then((result) => {
@@ -151,14 +206,16 @@ $("#Userfilter-form input").on("keyup", function () {
     let name = $("#name").val().toLowerCase();
     let designation = $("#designation").val().toLowerCase();
     let department = $("#department").val().toLowerCase();
+    let status = $("#status").val().toLowerCase();
 
     $("#users-table tbody tr").each(function () {
         let row = $(this);
         let nameMatch = row.find("td:eq(1)").text().toLowerCase().includes(name);
         let designationMatch = row.find("td:eq(3)").text().toLowerCase().includes(designation);
         let departmentMatch = row.find("td:eq(4)").text().toLowerCase().includes(department);
+        let statusMatch = row.find("td:eq(6)").text().toLowerCase().includes(status);
 
-        if (nameMatch && designationMatch && departmentMatch) {
+        if (nameMatch && designationMatch && departmentMatch && statusMatch) {
             row.show();
             rowCount++;
         } else {
@@ -173,4 +230,6 @@ $("#Userfilter-form input").on("keyup", function () {
 $("#resetFilters").click(function () {
     $("#Userfilter-form input").val("");
     $("#users-table tbody tr").show();
+    $("#no-records").hide();
+
 });

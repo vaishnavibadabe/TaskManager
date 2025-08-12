@@ -1,6 +1,7 @@
 <?php
 
 namespace App\Http\Controllers;
+use Illuminate\Support\Facades\Auth;
 use App\Models\Project;
 use App\Models\User;
 use App\Models\Team;
@@ -10,16 +11,26 @@ use Yajra\DataTables\Facades\DataTables;
 
 class ProjectController extends Controller
 {
-    public function index(Request $request)
+    public function index(Request $request, $status = null)
     { 
         if ($request->ajax()) {
-            $projects = Project::all(); 
+        if($status){$projects = Project::where('status',$status)->get();}
+        else{$projects = Project::all(); }
+         if ($projects ==null) {
+            return response()->json([
+                'status' => 'success',
+                'message' => 'No Project found'
+            ]);
+        }
+        // if ($request->ajax()) {
+            // $projects = Project::all(); 
+            $UserId = Auth::id();
             return DataTables::of($projects)
                 ->addIndexColumn() 
                 ->addColumn('action', function($row) {
-                    return '<a href="#" class="viewproject" data-id="' . $row->id . '"><i class="fa-regular fa-eye"></i></a>
+                    return '<div class="actions"><a href="#" class="viewproject" data-id="' . $row->id . '"><i class="fa-regular fa-eye"></i></a>
                             <a href="' . route('getprjdataforedit', ['id' => $row->id]) . '" class="editPrj" data-id="' . $row->id . '"><i class="fa-solid fa-pen-to-square text-warning"></i></a>
-                            <a href="' . route('deleteproject', ['id' => $row->id]) . '"  data-id="' . $row->id . '" class="deleteproject" data-id="' . $row->id . '"><i class="fa-solid fa-trash text-danger"></a>';
+                            <a href="' . route('deleteproject', ['id' => $row->id]) . '"  data-id="' . $row->id . '" class="deleteproject" data-id="' . $row->id . '"><i class="fa-solid fa-trash text-danger"></a></div>';
                 })
                 ->addColumn('project_manager', function ($row) {
                     return User::find($row->project_manager)?->name ?? 'N/A';
@@ -146,6 +157,7 @@ class ProjectController extends Controller
 
     public function getprojectdetails($id)
     {
+        
         $prj = Project::with('projectManager', 'team')->findOrFail($id); // Assuming the relationship is defined
         return response()->json($prj);
     }

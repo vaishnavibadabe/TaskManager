@@ -4,11 +4,11 @@
 <div class="container mt-5">
     <div class="card shadow-lg rounded">
         <div class="card-body">
-            <div class="card-title mb-4 text-dark p-2 text-center" style="background-color: #f8f9fa; border-radius: 8px; box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);">
+            <div class="card-title mb-4 text-light p-2 text-center" style="background-color: #f8f9fa; border-radius: 8px; box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);">
                 <div style="display: flex; justify-content: center; align-items: center;">
-                    <span style="font-weight: bold; color: #333;">
+                    <span style="font-weight: bold;">
                         <h3>Create New Team</h3>
-                        <p class="mb-1 text-danger"><strong>Organize and manage your team efficiently for better collaboration</strong></p>
+                        <p class="mb-1 text-light">Organize and manage your team efficiently for better collaboration</p>
                     </span>
                 </div>
                 <hr style="border-top: 2px solid #007bff; width: 50%; margin: 10px auto;">

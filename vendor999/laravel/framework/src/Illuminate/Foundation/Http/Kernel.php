@@ -61,7 +61,12 @@ class Kernel implements KernelContract
      *
      * @var array<string, array<int, class-string|string>>
      */
-    protected $middlewareGroups = [];
+    protected $middlewareGroups = [
+        'web' => [
+        // ...
+        \Illuminate\Routing\Middleware\ThrottleRequests::class,
+    ],
+    ];
 
     /**
      * The application's route middleware.
@@ -71,7 +76,9 @@ class Kernel implements KernelContract
      * @deprecated
      */
     protected $routeMiddleware = [
-        'isUserLoggedIn' => \App\Http\Middleware\IsUserLoggedIn::class,
+        // 'isUserLoggedIn' => \App\Http\Middleware\IsUserLoggedIn::class,
+        // 'check_user_role' => \App\Http\Middleware\CheckUserRole::class,
+
 
     ];
 

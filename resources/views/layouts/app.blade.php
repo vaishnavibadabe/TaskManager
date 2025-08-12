@@ -1,28 +1,89 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{{ config('app.name', 'Dashboard') }}</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
-    <link rel="stylesheet" href="https://cdn.datatables.net/1.13.1/css/jquery.dataTables.min.css">
-    <link href='https://cdn.jsdelivr.net/npm/fullcalendar@5.11.3/main.min.css' rel='stylesheet' />
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
-    @vite(['resources/css/app.css', 'resources/js/task.js', 'resources/js/user.js', 'resources/js/teams.js','resources/js/project.js'])
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ config('app.name', 'Dashboard') }}</title>
 
-    <meta name="csrf-token" content="{{ csrf_token() }}">
-    <script>
-        var taskRoute = "{{ route('task', ['status' => '']) }}";
-    </script>
-    <style>
-      #chat-window {
+  <!-- CSS & Libraries -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+  <link rel="stylesheet" href="https://cdn.datatables.net/1.13.1/css/jquery.dataTables.min.css">
+  <link href="https://cdn.jsdelivr.net/npm/fullcalendar@5.11.3/main.min.css" rel="stylesheet">
+
+  @vite(['resources/css/app.css','resources/js/app.js','resources/js/task.js', 'resources/js/user.js', 'resources/js/teams.js','resources/js/project.js'])
+
+  <meta name="csrf-token" content="{{ csrf_token() }}">
+  <meta name="userid" content="{{auth()->id()}}">
+
+  <style>
+    body {
+      padding-top: 56px;
+    }
+
+    .sidebar {
+      position: fixed;
+      top: 56px;
+      left: 0;
+      width: 220px;
+      height: 100%;
+      background-color: #343a40;
+      padding-top: 20px;
+      transition: all 0.3s;
+      z-index: 1000;
+      overflow-y: auto;
+    }
+
+    .sidebar.collapsed {
+      width: 60px;
+    }
+
+    .sidebar .nav-link {
+      color: #fff;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+    }
+
+    .sidebar .nav-link i {
+      margin-right: 10px;
+    }
+
+    .sidebar.collapsed .nav-link span {
+      display: none;
+    }
+
+    .main-content {
+      margin-left: 220px;
+      transition: all 0.3s;
+    }
+
+    .main-content.collapsed {
+      margin-left: 60px;
+    }
+
+    #toggleSidebar {
+      border: none;
+      background: none;
+      font-size: 20px;
+      color: white;
+    }
+
+    /* Chat styles (unchanged from your original) */
+    #chat-window {
       width: 350px;
       background-color: #fff;
       border-radius: 12px;
       overflow: hidden;
       box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      display: none;
+      flex-direction: column;
+      z-index: 1050;
     }
+
     #chat-header {
       background-color: #007bff;
       color: white;
@@ -31,30 +92,27 @@
       align-items: center;
       padding: 12px 16px;
     }
-    #chat-header h3 {
-      margin: 0;
-    }
-    #chat-close {
-      cursor: pointer;
-      font-size: 18px;
-    }
+
     #chat-messages {
       height: 300px;
       overflow-y: auto;
       padding: 16px;
       border-bottom: 1px solid #ccc;
     }
+
     #chat-input-container {
       display: flex;
       padding: 12px;
       background-color: #f9f9f9;
     }
+
     #chat-input {
       flex: 1;
       padding: 10px;
       border: 1px solid #ccc;
       border-radius: 8px;
     }
+
     #chat-send {
       background-color: #007bff;
       color: white;
@@ -64,236 +122,208 @@
       margin-left: 8px;
       cursor: pointer;
     }
+
     #chat-send:hover {
       background-color: #0056b3;
     }
-    </style>
+  </style>
 </head>
 <body data-theme="{{ session('theme', 'light') }}">
-    <!-- Sidebar -->
-    <div class="sidebar" id="sidebar">
-        <ul class="nav flex-column">
-            <li class="nav-item">
-                <a class="nav-link" href="{{route('dashboard')}}" title="Dashboard">
-                    <i class="fas fa-tasks"></i> <span class="d-none d-md-inline">Dashboard</span>
-                </a>
-            </li>
-            <li class="nav-item">
-                <a class="nav-link" href="{{ route('user') }}" title="Users">
-                    <i class="fas fa-users"></i> <span class="d-none d-md-inline">Users</span>
-                </a>
-            </li>
-            <li class="nav-item">
-                <a class="nav-link" href="{{ route('task') }}" title="Task">
-                    <i class="fas fa-list-check"></i> <span class="d-none d-md-inline">Task</span>
-                </a>
-            </li>
-            <li class="nav-item">
-                <a class="nav-link" href="{{route('team')}}" title="Team">
-                    <i class="fas fa-users"></i> <span class="d-none d-md-inline">Team</span>
-                </a>
-            </li>
-            <li class="nav-item">
-                <a class="nav-link" href="{{ route('project') }}" title="Projects">
-                    <i class="fas fa-project-diagram"></i> <span class="d-none d-md-inline">Projects</span>
-                </a>
-            </li>
-           
-            <li class="nav-item">
-                <a class="nav-link" href="{{route('time-track')}}" title="Time Tracking">
-                    <i class="fas fa-clock"></i> <span class="d-none d-md-inline">Time Tracking</span>
-                </a>
-            </li>
-            <li class="nav-item">
-                <a class="nav-link" href="{{route('calendar')}}" title="Calendar">
-                    <i class="fas fa-calendar-alt"></i> <span class="d-none d-md-inline">Calendar</span>
-                </a>
-            </li>
-            <li class="nav-item">
-                <a class="nav-link" href="{{route('reports')}}" title="Reports">
-                    <i class="fas fa-chart-line"></i> <span class="d-none d-md-inline">Reports</span>
-                </a>
-            </li>
-            <li class="nav-item">
-                <a class="nav-link" href="{{route('notification')}}" title="Notifications">
-                    <i class="fas fa-bell"></i> <span class="d-none d-md-inline">Notifications</span>
-                </a>
-            </li>
-            {{-- <li class="nav-item">
-                <a class="nav-link" href="{{route('setting')}}" title="Settings">
-                    <i class="fas fa-cog"></i> <span class="d-none d-md-inline">Settings</span>
-                </a>
-            </li> --}}
-            <li class="nav-item dropdown">
-                <a class="nav-link dropdown-toggle" href="#" id="settingsDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-                    <i class="fas fa-cog"></i> <span class="d-none d-md-inline">Settings</span>
-                </a>
-                <ul class="dropdown-menu" aria-labelledby="settingsDropdown">
-                    <li><a class="dropdown-item" href="{{ route('setting') }}">General Settings</a></li>
-                    <li><a class="dropdown-item" href="{{ route('setting.notifications') }}">Notification Settings</a></li>
-                    <li><a class="dropdown-item" href="#">User Preferences</a></li>
-                    <li><a class="dropdown-item" href="#">System Settings</a></li>
-                </ul>
-            </li>
-            <li class="nav-item">
-                <a class="nav-link" href="#" title="Logout">
-                    <i class="fa-solid fa-right-to-bracket"></i><span class="d-none d-md-inline">Logout</span>
-                </a>
-            </li>
-        </ul>
-    </div>
-    <!-- Main Content -->
-    <div class="main-content" id="main-content">
-        <nav class="navbar navbar-expand-lg navbar-light fixed-top" style="background-color:#4dbfba">
-            
-            <button class="navbar-toggler" type="button" id="toggleSidebar">
-                <span class="navbar-toggler-icon"></span>
-            </button>
-            
-        <!-- Logo or Title -->
-        <a class="navbar-brand ms-3 text-white fw-bold" href="#" style="font-weight: bold !important; font-size: 20px !important; text-decoration: none !important;">
-            Task Manager
+
+  <!-- Sidebar -->
+  <div class="sidebar" id="sidebar">
+    <ul class="nav flex-column">
+      <li class="nav-item">
+        <a class="nav-link {{ request()->routeIs('dashboard') ? 'active' : '' }}" href="{{route('dashboard')}}" title="Dashboard">
+          <i class="fa-solid fa-gauge"></i> <span>Dashboard</span>
         </a>
+      </li>
+      @if(userHasRole('Admin'))
+      <li class="nav-item">
+        <a class="nav-link {{ request()->routeIs('user') ? 'active' : '' }}" href="{{ route('user') }}" title="Users">
+          <i class="fas fa-users"></i> <span>Users</span>
+        </a>
+      </li>
+      @endif
+      <li class="nav-item">
+        <a class="nav-link {{ request()->routeIs('task') ? 'active' : '' }}" href="{{ route('task') }}" title="Task">
+          <i class="fas fa-list-check"></i> <span>Task</span>
+        </a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link {{ request()->routeIs('team') ? 'active' : '' }}" href="{{route('team')}}" title="Team">
+          <i class="fas fa-users"></i> <span>Team</span>
+        </a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link {{ request()->routeIs('project') ? 'active' : '' }}" href="{{ route('project') }}" title="Projects">
+          <i class="fas fa-project-diagram"></i> <span>Projects</span>
+        </a>
+      </li>
+      {{-- <li class="nav-item">
+        <a class="nav-link {{ request()->routeIs('time-track') ? 'active' : '' }}" href="{{route('time-track')}}" title="Time Tracking">
+          <i class="fas fa-clock"></i> <span>Time Tracking</span>
+        </a>
+      </li> --}}
+      <li class="nav-item">
+        <a class="nav-link {{ request()->routeIs('calendar') ? 'active' : '' }}" href="{{route('calendar')}}" title="Calendar">
+          <i class="fas fa-calendar-alt"></i> <span>Calendar</span>
+        </a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link {{ request()->routeIs('reports') ? 'active' : '' }}" href="{{route('reports')}}" title="Reports">
+          <i class="fas fa-chart-line"></i> <span>Reports</span>
+        </a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link {{ request()->routeIs('notification') ? 'active' : '' }}" href="{{route('notification')}}" title="Notifications">
+          <i class="fas fa-bell"></i> <span>Notifications</span>
+        </a>
+      </li>
+      <li class="nav-item dropdown">
+        <a class="nav-link dropdown-toggle {{ request()->routeIs('setting') ? 'active' : '' }}" href="#" id="settingsDropdown" role="button" data-bs-toggle="dropdown">
+          <i class="fas fa-cog"></i> <span>Settings</span>
+        </a>
+        <ul class="dropdown-menu" aria-labelledby="settingsDropdown">
+          <li><a class="dropdown-item" href="{{ route('setting') }}">General Settings</a></li>
+          <li><a class="dropdown-item" href="{{ route('setting.notifications') }}">Notification Settings</a></li>
+          <li><a class="dropdown-item" href="#">User Preferences</a></li>
+          <li><a class="dropdown-item" href="#">System Settings</a></li>
+        </ul>
+      </li>
+     <li class="nav-item">
+        <a class="nav-link {{ request()->routeIs('masters') ? 'active' : '' }}" href="{{route('masters')}}" title="masters">
+         <i class="fas fa-sliders-h"></i><span>Configure Masters</span>
+        </a>
+      </li>
+
+      
+      <li class="nav-item">
+        <a class="nav-link {{ request()->routeIs('logout') ? 'active' : '' }}" href="#" title="Logout">
+          <i class="fa-solid fa-right-to-bracket"></i> <span>Logout</span>
+        </a>
+      </li>
+      
+    </ul>
+  </div>
+
+  <!-- Main Content -->
+  <div class="main-content" id="main-content">
+    <nav class="navbar navbar-expand-lg navbar-light fixed-top" style="background-color:#002147cf">
+      <button id="toggleSidebar"><i class="fas fa-bars" style="margin-left: 20px"></i></button>
+      {{-- <a class="navbar-brand ms-3 text-white fw-bold" href="#">Task Manager</a> --}}
+      <div class="ms-2" style="font-family: 'Poppins', sans-serif; font-size: 28px; font-weight: 600; color: gold; ">
+        <span style="color: #ffffff;">Work</span>Board
+      </div>
+      <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+        <ul class="navbar-nav">
+         <li class="nav-item position-relative notification-bell">
+            <a class="nav-link text-white position-relative p-0" href="#">
+                <i class="fa fa-bell fs-5 text-warning {{ auth()->user()->unreadNotifications->count() ? 'bell-pulse' : '' }}"></i>
+                
+                @if(auth()->user()->unreadNotifications->count())
+                    <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
+                        {{ auth()->user()->unreadNotifications->count() }}
+                    </span>
+                @endif
+            </a>
+            <ul class="dropdown-menu dropdown-menu-end shadow" aria-labelledby="notificationDropdown">
+              <li class="dropdown-header fw-bold text-danger">Notifications</li>
+              @forelse(auth()->user()->unreadNotifications as $notification)
+                  <li>
+                      <a href="{{ route('notifications.read', $notification->id) }}" class="dropdown-item small">
+                          <strong>{{ $notification->data['title'] ?? 'New Notification' }}</strong><br>
+                          <span class="text-muted small">{{ $notification->data['message'] ?? '' }}</span>
+                      </a>
+                  </li>
+              @empty
+                  <li><span class="dropdown-item text-muted">No new notifications</span></li>
+              @endforelse
+              <li><hr class="dropdown-divider"></li>
+              <li>
+                  <a href="{{ route('notifications.readAll') }}" class="dropdown-item text-center text-primary small">Mark all as read</a>
+              </li>
+          </ul>
+        </li>
+
+          {{-- <li class="nav-item"><a class="nav-link text-white" href="#">Logout</a></li> --}}
+          {{-- <li class="nav-item"><a class="nav-link me-4" href="#" style="color: white"><i class="fa-solid fa-arrow-right-from-bracket"></i></a></li> --}}
+      
+          <li class="nav-item">
+            <a class="nav-link text-white" href="#" id="themeToggle" title="Toggle Theme">
+              <i class="fa-solid fa-moon"></i>
+            </a>
+          </li>
+          <li class="nav-item dropdown me-2">
+            <a class="nav-link dropdown-toggle text-white" href="#" id="userDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+              <i class="fa-solid fa-user-circle"></i> {{ auth()->user()->name ?? 'User' }}
+            </a>
+            <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="userDropdown">
+              <li><a class="dropdown-item" href="#">Profile</a></li>
+              <li><a class="dropdown-item" href="#">Settings</a></li>
+              <li><hr class="dropdown-divider"></li>
+              <li><a class="dropdown-item" href="#">Logout</a></li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </nav>
+    <div class="notification"></div>
+    
 
 
-        {{-- <a class="navbar-brand ms-3" href="#">
-            <img src="{{ asset('images/logo.png') }}" alt="Task Manager" style="height: 20px;">
-        </a> --}}
-        <!-- Search Bar -->
-        <form class="d-inline-block ms-auto" style="width: 300px;margin-left:100px;">
-            <input class="form-control form-control-sm" style="margin-left:100px;" type="search" placeholder="Search..." aria-label="Search">
-        </form>
-
-        
-
-            <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
-                <ul class="navbar-nav">
-                    <li class="nav-item">
-                        <a class="nav-link text-white" href="#">Logout</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link me-4" href="#"><i class="fa-solid fa-right-to-bracket"></i></a>
-                    </li>
-                </ul>
-            </div>
-        </nav>
-
-        <!-- Content Section -->
-        <div class="container-fluid pt-5">
-            @yield('content')
-        </div>
-        <div id="chat-icon" onclick="toggleChat()">
-            <img src="{{ asset('images/chat.jpg') }}" alt="Chat Icon" width="75" height="50">
-            <span id="chat-tooltip">Chat with Team</span>
-        </div>
-
-        <div id="chat-window">
-            <div id="chat-header">
-              <h3>Chat</h3>
-              <span id="chat-close" onclick="closeChat()">&times;</span>
-            </div>
-            <div id="chat-messages"></div>
-            <div id="chat-input-container">
-              <input type="text" id="chat-input" placeholder="Type a message..." />
-              <button id="chat-send" onclick="sendMessage()">Send</button>
-            </div>
-          </div>
-        <!-- Footer -->
-        <footer class="footer mt-auto py-3 bg-light">
-            <div class="container text-center">
-                <span class="text-muted">© 2024 {{ config('app.name', 'My Dashboard') }}. All rights reserved.</span>
-            </div>
-        </footer>
+    <!-- Content Section -->
+    <div class="container-fluid pt-4 mt-2">
+      @yield('content')
     </div>
 
-    <!-- Scripts -->
-    
-    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
-    <script src="https://cdn.datatables.net/1.13.1/js/jquery.dataTables.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
-    <script src='https://cdn.jsdelivr.net/npm/fullcalendar@5.11.3/main.min.js'></script>
-    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-    
-    <script>
-        document.addEventListener('DOMContentLoaded', function () {
-            // Sidebar Toggle Functionality
-            document.getElementById('toggleSidebar').addEventListener('click', function() {
-                const sidebar = document.getElementById('sidebar');
-                const mainContent = document.getElementById('main-content');
-                sidebar.classList.toggle('collapsed');
-                mainContent.classList.toggle('collapsed');
-            });
-        });
-    </script>
+    <!-- Chat -->
+    <div id="chat-icon" onclick="toggleChat()" class="actions">
+      <img src="{{ asset('images/chat.jpg') }}" alt="Chat Icon" width="75" height="50">
+      <span id="chat-tooltip">Chat with Team</span>
+    </div>
+    <div id="chat-window">
+      <div id="chat-header">
+        <h3>Chat</h3>
+        <span id="chat-close" onclick="closeChat()">&times;</span>
+      </div>
+      <div id="chat-messages"></div>
+      <div id="chat-input-container">
+        <input type="text" id="chat-input" placeholder="Type a message..." />
+        <button id="chat-send" onclick="sendMessage()">Send</button>
+      </div>
+    </div>
 
-    <script>
-        $(document).ready(function() {
-            $('[title]').tooltip();
+    <!-- Footer -->
+    <footer class="footer mt-auto py-3 bg-light">
+      <div class="text-center">
+        <span class="text-muted">© 2024 {{ config('app.name', 'My Dashboard') }}. All rights reserved.</span>
+      </div>
+    </footer>
+  </div>
 
-           
-        });
-        //Calender view...
-        document.addEventListener('DOMContentLoaded', function() 
-        {
-            var calendar = new FullCalendar.Calendar(calendarEl, {
-            initialView: 'dayGridMonth',
-            themeSystem: 'standard', // Use the default theme
-            events: '/calendar/events', // Replace with your route to fetch events
-            eventColor: '#e67e22', // Default event color (orange)
-            eventTextColor: 'white', // White text on events
-
-            });
-    
-            var calendarEl = document.getElementById('calendar');
-
-            var calendar = new FullCalendar.Calendar(calendarEl, {
-                initialView: 'dayGridMonth',
-                events: '/calendar/events', // Route for fetching tasks
-            });
-
-            calendar.render();
+  <!-- JS Libraries -->
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <script src="https://cdn.datatables.net/1.13.1/js/jquery.dataTables.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/fullcalendar@5.11.3/main.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  {{-- <script src="https://cdn.jsdelivr.net/npm/chart.js"></script> --}}
 
 
-            $('#viewSelector').change(function() {
-                var selectedView = $(this).val();
-                calendar.changeView(selectedView);
-            });
-            
-            calendar.on('eventClick', function(info) {
-                const eventDetails = info.event;
-                alert('Task: ' + eventDetails.title + '\nStart: ' + eventDetails.start);
-            });
+  <!-- Custom JS -->
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      const toggleBtn = document.getElementById('toggleSidebar');
+      const sidebar = document.getElementById('sidebar');
+      const mainContent = document.getElementById('main-content');
 
-            $('#taskSearch').on('input', function() {
-                const query = $(this).val().toLowerCase();
-                // Filter events by title or description
-                const filteredEvents = events.filter(event => event.title.toLowerCase().includes(query));
-                calendar.removeAllEvents();
-                calendar.addEventSource(filteredEvents);
-            });
+      toggleBtn.addEventListener('click', function () {
+        sidebar.classList.toggle('collapsed');
+        mainContent.classList.toggle('collapsed');
+      });
+    });
 
-        });
-        //to remove any alert...
-        document.addEventListener('DOMContentLoaded', () => {
-            const successAlert = document.getElementById('success-alert');
-            if (successAlert) {
-                setTimeout(() => {
-                    successAlert.remove();
-                }, 3000); // 3000 ms = 3 seconds
-            }
-        });
-        
-        
-    
-
-   
- function showTooltip() {
-     document.getElementById("chat-tooltip").style.display = "block";
- }
-
-    function hideTooltip() {
-     document.getElementById("chat-tooltip").style.display = "none";
-    }
     function sendMessage() {
       const input = document.getElementById('chat-input');
       const message = input.value.trim();
@@ -312,12 +342,72 @@
 
     function closeChat() {
       document.getElementById('chat-window').style.display = 'none';
-    } 
+    }
+
     function toggleChat() {
-       var chatWindow = document.getElementById("chat-window");
-       chatWindow.classList.toggle("open");
-    }    
-    </script>
-    
+      const chatWindow = document.getElementById("chat-window");
+      chatWindow.style.display = (chatWindow.style.display === 'none' || chatWindow.style.display === '') ? 'flex' : 'none';
+    }
+    // document.addEventListener('DOMContentLoaded', function () {
+    //     let calendarEl = document.getElementById('calendar');
+
+    //     if (!calendarEl) {
+    //         console.error('Calendar container not found!');
+    //         return;
+    //     }
+
+    //     let calendar = new FullCalendar.Calendar(calendarEl, {
+    //         initialView: 'dayGridMonth',
+    //         headerToolbar: {
+    //             left: 'prev,next today',
+    //             center: 'title',
+    //             right: 'dayGridMonth,timeGridWeek,timeGridDay,listWeek'
+    //         },
+    //         height: "auto",
+    //         events: [
+    //             { title: 'All Day Event', start: '2025-04-01' },
+    //             { title: 'Meeting', start: '2025-04-14T10:30:00' },
+    //             { title: 'Conference', start: '2025-04-14', end: '2025-04-16' }
+    //         ]
+    //     });
+
+    //     calendar.render();
+    // });
+    // document.addEventListener('DOMContentLoaded', function () {
+    //     // Static Data for Task Status Distribution (Updated with More Realistic Data)
+    //     new Chart(document.getElementById('taskStatusChart'), {
+    //         type: 'pie',
+    //         data: {
+    //             labels: ['Completed', 'Pending', 'Overdue', 'In Progress', 'On Hold'],
+    //             datasets: [{
+    //                 data: [55, 25, 10, 5, 5],  // Static data representing task distribution
+    //                 backgroundColor: ['#28a745', '#ffc107', '#dc3545', '#17a2b8', '#6c757d'],  // Custom color palette
+    //             }]
+    //         }
+    //     });
+
+    //     // Static Data for Task Trends (Updated with More Realistic Data)
+    //     new Chart(document.getElementById('taskTrendsChart'), {
+    //         type: 'line',
+    //         data: {
+    //             labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May'], // Static months
+    //             datasets: [{
+    //                 label: 'Tasks Completed',
+    //                 data: [120, 150, 180, 200, 250],  // Static task completion data showing growth
+    //                 fill: false,
+    //                 borderColor: '#28a745',  // Green for completed tasks
+    //                 tension: 0.1
+    //             },
+    //             {
+    //                 label: 'Tasks Pending',
+    //                 data: [60, 50, 40, 30, 20],  // Static task pending data showing reduction
+    //                 fill: false,
+    //                 borderColor: '#ffc107',  // Yellow for pending tasks
+    //                 tension: 0.1
+    //             }]
+    //         }
+    //     });
+    // });
+  </script>
 </body>
 </html>

@@ -13,15 +13,15 @@
                 <div class="row mb-4">
                     <div class="col-md-4">
                         <label for="project-name" class="form-label fw-bold">Project Name</label>
-                        <input type="text" class="form-control " id="project-name" name="name" required placeholder="Enter project name" style="border: 2px solid #bbb;">
+                        <input type="text" class="form-control " id="project-name" name="name" required placeholder="Enter project name" >
                     </div>
                     <div class="col-md-4">
                         <label for="project-description" class="form-label fw-bold">Description</label>
-                        <input type="text" class="form-control " id="project-description" name="description" required placeholder="Enter project description" style="border: 2px solid #bbb;">
+                        <input type="text" class="form-control " id="project-description" name="description" required placeholder="Enter project description" >
                     </div>
                     <div class="col-md-4">
                         <label for="project-start-date" class="form-label fw-bold">Start Date</label>
-                        <input type="date" class="form-control " id="project-start-date" name="start_date" required style="border: 2px solid #bbb;">
+                        <input type="date" class="form-control " id="project-start-date" name="start_date" required >
                     </div>
                 </div>
 
@@ -29,11 +29,11 @@
                 <div class="row mb-4">
                     <div class="col-md-4">
                         <label for="project-deadline" class="form-label fw-bold">Deadline</label>
-                        <input type="date" class="form-control " id="project-deadline" name="deadline" required style="border: 2px solid #bbb;">
+                        <input type="date" class="form-control " id="project-deadline" name="deadline" required >
                     </div>
                     <div class="col-md-4">
                         <label for="project-status" class="form-label fw-bold">Status</label>
-                        <select class="form-control " id="project-status" name="status" required style="border: 2px solid #bbb;"> 
+                        <select class="form-control " id="project-status" name="status" required > 
                             <option value="in_progress">In Progress</option>
                             <option value="completed">Completed</option>
                             <option value="on_hold">On Hold</option>
@@ -42,7 +42,7 @@
                     </div>
                     <div class="col-md-4">
                         <label for="project-priority" class="form-label fw-bold">Priority</label>
-                        <select class="form-control " id="project-priority" name="priority" required style="border: 2px solid #bbb;">
+                        <select class="form-control " id="project-priority" name="priority" required >
                             <option value="high">High</option>
                             <option value="medium">Medium</option>
                             <option value="low">Low</option>
@@ -54,15 +54,15 @@
                 <div class="row mb-4">
                     <div class="col-md-4">
                         <label for="project-client" class="form-label fw-bold">Client</label>
-                        <input type="text" class="form-control " id="project-client" name="client" required placeholder="Enter client name" style="border: 2px solid #bbb;">
+                        <input type="text" class="form-control " id="project-client" name="client" required placeholder="Enter client name" >
                     </div>
                     <div class="col-md-4">
                         <label for="project-budget" class="form-label fw-bold">Budget</label>
-                        <input type="number" class="form-control " id="project-budget" name="budget" required placeholder="Enter project budget" style="border: 2px solid #bbb;">
+                        <input type="number" class="form-control " id="project-budget" name="budget" required placeholder="Enter project budget" >
                     </div>
                     <div class="col-md-4">
                         <label for="project-estimated-completion" class="form-label fw-bold">Estimated Completion Time</label>
-                        <input type="text" class="form-control " id="project-estimated-completion" name="estimated_completion" required placeholder="Enter estimated completion time" style="border: 2px solid #bbb;">
+                        <input type="text" class="form-control " id="project-estimated-completion" name="estimated_completion" required placeholder="Enter estimated completion time" >
                     </div>
                 </div>
 
@@ -70,8 +70,8 @@
                 <div class="row mb-4">
                     <div class="col-md-4">
                         <label for="project-manager" class="form-label fw-bold">Assigned Manager</label>
-                        {{-- <input type="text" class="form-control " id="project-manager" name="manager" required placeholder="Enter manager name" style="border: 2px solid #bbb;"> --}}
-                        <select class="form-control" id="project-manager" name="manager" required style="border: 2px solid #bbb;">
+                        {{-- <input type="text" class="form-control " id="project-manager" name="manager" required placeholder="Enter manager name" > --}}
+                        <select class="form-control" id="project-manager" name="manager" required >
                             <option value="">Select Manager</option>
                             @foreach($users as $user)
                             @if(strtoupper($user->designation) == 'PROJECT MANAGER')
@@ -82,8 +82,8 @@
                     </div>
                     <div class="col-md-4">
                         <label for="project-assigned-team" class="form-label fw-bold">Assigned Team</label>
-                        {{-- <input type="text" class="form-control " id="project-assigned-team" name="assigned_team" required placeholder="Enter team name" style="border: 2px solid #bbb;"> --}}
-                        <select class="form-control" id="project-assigned-team" name="assigned_team" required style="border: 2px solid #bbb;">
+                        {{-- <input type="text" class="form-control " id="project-assigned-team" name="assigned_team" required placeholder="Enter team name" > --}}
+                        <select class="form-control" id="project-assigned-team" name="assigned_team" required >
                         <option value="">Select Team</option>
                         @foreach($teams as $team)
                         <option value="{{$team->id}}">{{$team->name}}</option>
@@ -92,7 +92,7 @@
                     </div>
                     <div class="col-md-4">
                         <label for="project-logo" class="form-label fw-bold">Project Logo</label>
-                        <input type="file" class="form-control " id="project-logo" name="logo" accept="image/*" style="border: 2px solid #bbb;">
+                        <input type="file" class="form-control " id="project-logo" name="logo" accept="image/*" >
                     </div>
                 </div>
 

@@ -1,38 +1,47 @@
-import './bootstrap';
-import 'bootstrap';
-import './task.js';
-import './user.js';
+// import './bootstrap';
+// import 'bootstrap';
+// import './task.js';
+// import './user.js';
+import './echo'; // Sets up window.Echo
+import './task';
 
 document.addEventListener("DOMContentLoaded", function () {
-    // Function to hide validation error messages after 5 seconds
-    setTimeout(function () {
-        let alerts = document.querySelectorAll('.alert');
-        alerts.forEach(function (alert) {
-            alert.style.display = 'none';
-        });
+    // Function to generate random numbers and update the captcha
+    function generateCaptcha() {
+        const num1 = Math.floor(Math.random() * 10); // 0-9
+        const num2 = Math.floor(Math.random() * 10); // 0-9
+        const equation = `${num1} + ${num2}`;
+        const answer = num1 + num2;
+        const captchaEquation = document.getElementById('captcha-equation');
+        const captchaAnswer = document.getElementById('captcha-answer');
 
-        let errorMessages = document.querySelectorAll('.text-danger');
-        errorMessages.forEach(function (errorMessage) {
-            errorMessage.style.display = 'none';
-        });
-    }, 3000); // Hides after 5 seconds (5000 ms)
-
-    // Captcha refresh logic
-
-   // Function to generate random numbers and update the captcha
-    function generateRandomCaptcha() {
-        let num1 = Math.floor(Math.random() * 10); // Random number between 0-9
-        let num2 = Math.floor(Math.random() * 10); // Random number between 0-9
-        document.querySelector('#captcha-equation').innerText = `${num1} + ${num2}`; // Display numbers
-        document.querySelector('#captcha-answer').value = num1 + num2; // Store the correct sum in a hidden input
+        if (captchaEquation && captchaAnswer) {
+            captchaEquation.innerText = equation;
+            captchaAnswer.value = answer;
+        }
     }
 
     // Initial captcha generation
-    generateRandomCaptcha();
+    generateCaptcha();
 
-    // Add event listener for the refresh button
-    document.querySelector('.captcha-refresh').addEventListener('click', function (e) {
-        e.preventDefault();
-        generateRandomCaptcha(); // Refresh captcha on click
-    });
+    // Add event listener for the refresh icon
+    const refreshIcon = document.querySelector('.captcha-refresh');
+    if (refreshIcon) {
+        refreshIcon.addEventListener('click', function (e) {
+            e.preventDefault();
+            generateCaptcha();
+        });
+    }
+    // Auto-hide alerts
+    setTimeout(function () {
+        document.querySelectorAll('.alert').forEach(function (el) {
+            el.style.display = 'none';
+        });
+    }, 2000);
+
+    const icon = document.getElementById('resetFilters');
+//     icon.addEventListener('click', function () {
+//       icon.classList.add('rotate');
+//       setTimeout(() => icon.classList.remove('rotate'), 400); // reset after animation
+//     });
 });

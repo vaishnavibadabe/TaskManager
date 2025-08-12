@@ -16,7 +16,6 @@ class IsUserLoggedIn
      */
     public function handle(Request $request, Closure $next): Response
     {
-        //dd(session()->all());
         if (!Auth::check()) {
             return redirect()->route('login.form')->with('error', 'You must be logged in to access this page.');
         }

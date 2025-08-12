@@ -104,7 +104,7 @@
                         <td>Completed</td>
                         <td>01 Jan 2024</td>
                         <td>10 Jan 2024</td>
-                        <td><button class="btn btn-sm btn-info">View</button></td>
+                        <td><button class="btn  btn-info">View</button></td>
                     </tr>
                     <tr>
                         <td>Develop API for Login</td>
@@ -112,7 +112,7 @@
                         <td>Pending</td>
                         <td>05 Jan 2024</td>
                         <td>15 Jan 2024</td>
-                        <td><button class="btn btn-sm btn-info">View</button></td>
+                        <td><button class="btn  btn-info">View</button></td>
                     </tr>
                     <tr>
                         <td>Test Payment Gateway</td>
@@ -120,7 +120,7 @@
                         <td>Overdue</td>
                         <td>10 Jan 2024</td>
                         <td>20 Jan 2024</td>
-                        <td><button class="btn btn-sm btn-info">View</button></td>
+                        <td><button class="btn  btn-info">View</button></td>
                     </tr>
                 </tbody>
             </table>
@@ -200,43 +200,3 @@
 </div>
 @endsection
 
-@section('scripts')
-<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-<script>
-    document.addEventListener('DOMContentLoaded', function () {
-        // Static Data for Task Status Distribution (Updated with More Realistic Data)
-        new Chart(document.getElementById('taskStatusChart'), {
-            type: 'pie',
-            data: {
-                labels: ['Completed', 'Pending', 'Overdue', 'In Progress', 'On Hold'],
-                datasets: [{
-                    data: [55, 25, 10, 5, 5],  // Static data representing task distribution
-                    backgroundColor: ['#28a745', '#ffc107', '#dc3545', '#17a2b8', '#6c757d'],  // Custom color palette
-                }]
-            }
-        });
-
-        // Static Data for Task Trends (Updated with More Realistic Data)
-        new Chart(document.getElementById('taskTrendsChart'), {
-            type: 'line',
-            data: {
-                labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May'], // Static months
-                datasets: [{
-                    label: 'Tasks Completed',
-                    data: [120, 150, 180, 200, 250],  // Static task completion data showing growth
-                    fill: false,
-                    borderColor: '#28a745',  // Green for completed tasks
-                    tension: 0.1
-                },
-                {
-                    label: 'Tasks Pending',
-                    data: [60, 50, 40, 30, 20],  // Static task pending data showing reduction
-                    fill: false,
-                    borderColor: '#ffc107',  // Yellow for pending tasks
-                    tension: 0.1
-                }]
-            }
-        });
-    });
-</script>
-@endsection
